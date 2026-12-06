@@ -4,8 +4,8 @@ These tests were done with various USB C cables and multiple PCBs. The tested PC
 
 One example of the differences can be see below is the single vs 110 mating cycle photos. I tested all the cards when I first got them, and wasnt sure which cable I used for that, but the contacts are well centered in that case when compared to the contacts in the cable I used for the 110 insertions
 
-single_insertion_wear_contacts.jpg:
-<p align="center">  <img src="single_insertion_wear_contacts.jpg"/>   </p>
+single_insertion_wear_contacts.JPG:
+<p align="center">  <img src="single_insertion_wear_contacts.JPG"/>   </p>
 
-110_insertion_wear_contacts_5.jpg:
-<p align="center">  <img src="110_insertion_wear_contacts_5.jpg"/>   </p>
+110_insertion_wear_contacts_5.JPG:
+<p align="center">  <img src="110_insertion_wear_contacts_5.JPG"/>   </p>

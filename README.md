@@ -1,24 +1,39 @@
 # PCB Edge USB C Connector Library
-Use your PCB itself as a USB C connector! This repo includes a KiCAD and EasyEDA library containing 10, 14, and 24 Pin versions.
+Use your PCB itself as a USB-C connector! This KiCad library contains symbols and footprints for 10, 14, and 24 contact versions. Looking for the EasyEDA version? It has been archived at [pcb-edge-usb-c-easyeda](https://github.com/AnasMalas/pcb-edge-usb-c-easyeda).
 
 <p align="center">  <img src="Media/PCB_Type_C.jpg"/>   </p>
 
 Note: this is a female/port connector, you need to use a USB C cable with it. USB drives and cables have male/plug connectors.
 
-For this footprint to work, your PCB must be 0.6 or 0.8 mm thick. I tested it with 0.6 mm, but later saw [a white paper from USB IF using 0.8 mm for a similar fully featured connector](https://www.usb.org/sites/default/files/USB4_Gen3_plug_HS_design_guide_white_paper_2020_10_27.pdf). 
+Note: this footprint does not work with standard 1.6 mm PCBs. Your PCB must be 0.6 or 0.8 mm thick. I tested both and I recommend 0.8 mm PCB as that gives it very little freedom to wobble. Both have been very reliable. Another point for 0.8 mm is [a white paper from USB IF using 0.8 mm for a similar fully featured test connector](https://www.usb.org/sites/default/files/USB4_Gen3_plug_HS_design_guide_white_paper_2020_10_27.pdf).
 
-This footprint is optimized to get the best of both worlds between following the spec and DFM. For example, the dogbone cutouts allow the right dimention at the tip of the plug, adding some much needed support. The slot width is made with PCB edge routing tolerance in mind, and silkscreen adds a layer of protection against the small ground pins found on the inner tip of plugs.
+This footprint is optimized to get the best of both worlds between following the spec and DFM. For example, the dogbone cutouts allow the right dimension at the tip of the plug, adding some much needed support. The slot width is made with PCB edge routing tolerance in mind, and silkscreen adds a layer of protection against the small ground pins found on the inner tip of plugs.
 
 Add a thin layer of metal on both sides to get the silkscreen area to 1.2 mm thick to better support and strengthen the connector.
 
+## What changed
+The footprints were totally overhauled including fixes and improvements to the following:
+
+- The outline now includes points to make PCB outline creation easier, the dogbones were moved slightly, and small fillets were added.
+- Pads now have the right settings, and the ground pads reach the edge for easier routing.
+- Rule areas were overhauled to work correctly, including an internal keepout where the latch might wear into the PCB.
+
+<p align="center"><img src="Media/PCBTypeC_14P-before-after.png" alt="14-contact footprint before and after v2" /></p>
+
 ## Testing and usecases
-One of the main use case of such a connector is for ports that will be used a handful of times, such as an MCU debug port. Another use case is when the PCB assembly needs to be impossibly thin while USB is not in use, such as [a USB powered business card](https://www.linkedin.com/posts/anasmalas_its-almost-time-im-very-excited-to-be-activity-7377190388052332545-6JOr/), and it might be a valid choice for ultra cheap toys or gadgets like tiny USB PCB flashlights.
+One of the main use case of such a connector is for ports that will be used a handful of times, such as an MCU debug port. Another use case is when the PCB assembly needs to be impossibly thin while USB is not in use, such as [a USB powered business card](https://anasmalas.com/bcv2), and it might be a valid choice for ultra cheap toys or gadgets like tiny USB PCB flashlights.
+
+<p align="center">
+  <img src="https://anasmalas.com/assets/images/posts/bcv2/bcv2-narrow-1400.webp" alt="The Negotiator II business card on a power bank outdoors" width="680" />
+  <br />
+  <sub>Photo is from <a href="https://anasmalas.com/bcv2/">anasmalas.com/bcv2</a> and is excluded from the project's CC0 license and is linked to but not part of this repo</sub>
+</p>
 
 USB C is an extremely reliable connector. With this footprint, we throw that out of the window. Instead of tens of thousands of mating cycles, this connector may sustain tens to hundreds of insertions with ENIG plating before the traces wear through or peel off, depending on the PCB process. While this may be better with hard gold, the internal latch will wear the fiberglass enough that the cable might not stay in place. This is not a reliability focused connector.
 
 Do not use this for a frequently accessed or important connector like the main battery charging port, it is not reliable enough.
 
-Some tests were done to verify the ability of this connector, photos and videos can be found in Media. Here are some highlights
+Some tests were done to verify the ability of this connector, photos and videos can be found in Media. Here are some highlights. Note: All these tests were done on a 0.6 mm 4 layer PCB from JLCPCB, results may vary, especially with a 0.8 mm.
 
 ### Contact wear
 One mating cycle
@@ -54,13 +69,24 @@ A video in the Media folder shows the moment the connector is disconnected witho
 <p align="center">  <img src="Media/thermal_test_15_min_at_5A_unplug.jpg"/>   </p>
 
 
-## Import instructions
+## Install in KiCad
 
-### KiCAD
-To use this library in kicad, download the zip file, open the Plugin and Content Manager (PCM), click "Install from file" and choose the zip file.
+Version 2 requires KiCad **10.0 or newer**. The current library files use KiCad 10 formats.
 
-### EasyEDA
-To use this library in EasyEDA pro, import the .elibz files, or search the common library for "PCBTypeC_10P" or "PCBTypeC_14P" to add the symbol to your schematic.
+| Symbol and footprint | Contacts |
+| --- | --- |
+| `PCBTypeC_10P` | Power only |
+| `PCBTypeC_14P` | Power and USB 2.0 data |
+| `PCBTypeC_24P` | All USB Type-C contacts |
 
-### Other
-Some other EDA tools like Altium support importing KiCAD footprints, and EasyEDA supports export to Altium and PADS. Double check against the same footprint in KiCAD or EasyEDA after import.
+### Official Plugin and Content Manager
+
+Official listing is planned. Once it goes live, open **Plugin and Content Manager** in the KiCad project manager, search the official repository for **PCB Edge USB-C**, and install it.
+
+### Install from a release ZIP
+
+Download the latest release, which looks like `pcb-edge-usb-c-<version>.zip`. Open KiCad's **Plugin and Content Manager**, choose **Install from File…** and select the ZIP. [GitHub Releases](https://github.com/AnasMalas/pcb-edge-usb-c/releases)
+
+### Note: Upgrade from the old package
+
+Uninstall `pcbtypec` from PCM before installing this one (`com.github.anasmalas.pcb-edge-usb-c`). If an older installation already uses the `PCM_PCB_USBC` nickname, remove that library-table entry or point it at the v2 library.

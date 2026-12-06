@@ -1,0 +1,53 @@
+name: Validate KiCad PCM package
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install validation dependencies
+        run: python -m pip install -r scripts/requirements.txt
+      - name: Build and validate both ZIPs with the official PCM schema
+        run: |
+          tag=v0.0.0
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            tag="$GITHUB_REF_NAME"
+          fi
+          python scripts/package.py --tag "$tag"
+      - name: Load the libraries with KiCad 10
+        run: |
+          docker run --rm --volume "$GITHUB_WORKSPACE:/src:ro" --entrypoint /bin/sh \
+            ghcr.io/kicad/kicad:10.0.8-full -ec '
+              out=$(mktemp -d)
+              kicad-cli version
+              kicad-cli sym upgrade --force --output "$out/PCB_USBC.kicad_sym" \
+                /src/symbols/PCB_USBC.kicad_sym
+              kicad-cli fp upgrade --force --output "$out/PCB_USBC.pretty" \
+                /src/footprints/PCB_USBC.pretty
+              test -s "$out/PCB_USBC.kicad_sym"
+              for pins in 10 14 24; do
+                test -s "$out/PCB_USBC.pretty/PCBTypeC_${pins}P.kicad_mod"
+              done
+            '
+      - name: Save validated release assets
+        if: github.ref_type == 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: pcm-release
+          path: dist/*.zip
+          if-no-files-found: error
+          overwrite: true

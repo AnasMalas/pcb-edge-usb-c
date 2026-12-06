@@ -1,0 +1,20 @@
+{
+  "$schema": "https://go.kicad.org/pcm/schemas/v2",
+  "name": "PCB Edge USB-C",
+  "description": "KiCad symbols and footprints for a USB Type-C receptacle formed from the PCB edge. Includes 10-, 14-, and 24-contact variants.",
+  "description_full": "Use the edge of a thin PCB as a USB Type-C receptacle. The 10-contact variant is for power, the 14-contact variant adds USB 2.0 data, and the 24-contact variant exposes all Type-C contacts. Designed for 0.6 mm or 0.8 mm PCBs with limited mating cycles. See the project documentation for fabrication guidance and test results.",
+  "identifier": "com.github.anasmalas.pcb-edge-usb-c",
+  "type": "library",
+  "author": {
+    "name": "Anas Malas",
+    "contact": {
+      "github": "https://github.com/AnasMalas"
+    }
+  },
+  "license": "CC0-1.0",
+  "resources": {
+    "homepage": "https://github.com/AnasMalas/pcb-edge-usb-c"
+  },
+  "tags": ["usb-c", "connector", "pcb-edge", "footprints", "symbols"],
+  "versions": []
+}
