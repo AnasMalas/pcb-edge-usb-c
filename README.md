@@ -81,7 +81,9 @@ Version 2 requires KiCad **10.0 or newer**. The current library files use KiCad 
 
 ### Official Plugin and Content Manager
 
-Official listing is planned. Once it goes live, open **Plugin and Content Manager** in the KiCad project manager, search the official repository for **PCB Edge USB-C**, and install it.
+1. Open **Plugin and Content Manager** in the KiCad project manager.
+2. Select **KiCad official repository**, open the **Libraries** tab, and search for **PCB Edge USB-C**.
+3. Click **Install**, then **Apply Pending Changes**.
 
 ### Install from a release ZIP
 
